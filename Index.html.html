@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Best Practices Hub — Org Governance</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg: #F5F4F0;
+  --surface: #FFFFFF;
+  --surface2: #FAFAF8;
+  --border: #E8E6DF;
+  --border2: #D4D1C7;
+  --text: #1A1915;
+  --text2: #6B6860;
+  --text3: #9B9890;
+  --accent: #1A5C3A;
+  --accent2: #2E8B5A;
+  --accent-bg: #EBF5EF;
+  --accent-text: #1A5C3A;
+  --blue: #1B4F8A;
+  --blue-bg: #EBF0F8;
+  --blue-text: #1B4F8A;
+  --amber: #7A4A00;
+  --amber-bg: #FDF3E0;
+  --amber-text: #7A4A00;
+  --red: #8B1A1A;
+  --red-bg: #FAEAEA;
+  --red-text: #8B1A1A;
+  --purple: #4A1A8B;
+  --purple-bg: #F0EBFA;
+  --purple-text: #4A1A8B;
+  --radius: 8px;
+  --radius-lg: 12px;
+  --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.04);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.5;min-height:100vh}
+code,pre,.mono{font-family:'DM Mono',monospace}
+
+/* Layout */
+.app{display:grid;grid-template-columns:220px 1fr;min-height:100vh}
+.sidebar{background:var(--surface);border-right:1px solid var(--border);padding:0;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow-y:auto}
+.main{padding:24px;overflow-y:auto;max-height:100vh}
+
+/* Sidebar */
+.logo{padding:20px 20px 16px;border-bottom:1px solid var(--border)}
+.logo-mark{font-size:13px;font-weight:600;letter-spacing:0.04em;color:var(--text);text-transform:uppercase}
+.logo-sub{font-size:11px;color:var(--text3);margin-top:2px}
+.nav-section{padding:12px 12px 4px;font-size:10px;font-weight:600;letter-spacing:0.08em;color:var(--text3);text-transform:uppercase}
+.nav-item{display:flex;align-items:center;gap:10px;padding:9px 16px;cursor:pointer;border-left:3px solid transparent;transition:all .15s;color:var(--text2);font-size:13px;font-weight:400}
+.nav-item:hover{background:var(--bg);color:var(--text)}
+.nav-item.active{background:var(--accent-bg);border-left-color:var(--accent);color:var(--accent);font-weight:500}
+.nav-item svg{width:16px;height:16px;flex-shrink:0;opacity:0.7}
+.nav-item.active svg{opacity:1}
+.nav-badge{margin-left:auto;background:var(--accent);color:#fff;font-size:10px;padding:1px 6px;border-radius:20px;font-weight:600}
+.sidebar-footer{margin-top:auto;padding:16px;border-top:1px solid var(--border);font-size:11px;color:var(--text3)}
+.month-pill{display:inline-block;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:600;background:var(--accent-bg);color:var(--accent-text);margin-bottom:4px}
+
+/* Header */
+.page-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:24px;gap:16px}
+.page-title{font-size:20px;font-weight:600;letter-spacing:-0.02em}
+.page-desc{font-size:13px;color:var(--text2);margin-top:3px}
+
+/* Cards & Components */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px;box-shadow:var(--shadow)}
+.card-sm{padding:14px 16px}
+.card+.card{margin-top:12px}
+.section-label{font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--text3);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.section-label::after{content:'';flex:1;height:1px;background:var(--border)}
+
+/* Metrics grid */
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+.metric{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px}
+.metric-val{font-size:26px;font-weight:600;letter-spacing:-0.03em;color:var(--text)}
+.metric-lbl{font-size:11px;color:var(--text3);margin-top:2px;font-weight:500;text-transform:uppercase;letter-spacing:0.04em}
+.metric-delta{font-size:11px;color:var(--accent-text);margin-top:4px}
+
+/* Form */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.field{display:flex;flex-direction:column;gap:5px}
+.field label{font-size:11px;font-weight:600;color:var(--text2);letter-spacing:0.03em;text-transform:uppercase}
+input,select,textarea{padding:8px 11px;border:1px solid var(--border2);border-radius:var(--radius);background:var(--surface);color:var(--text);font-size:13px;font-family:'DM Sans',sans-serif;transition:border-color .15s;outline:none;width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(26,92,58,0.08)}
+textarea{resize:vertical;min-height:72px;line-height:1.6}
+select{cursor:pointer}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:7px;padding:8px 16px;border-radius:var(--radius);border:1px solid var(--border2);background:var(--surface);color:var(--text);cursor:pointer;font-size:13px;font-weight:500;font-family:'DM Sans',sans-serif;transition:all .15s;line-height:1}
+.btn:hover{background:var(--bg);border-color:var(--border2)}
+.btn-primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn-primary:hover{background:#144d30;border-color:#144d30}
+.btn-ghost{border:none;background:transparent;color:var(--text2);padding:6px 10px}
+.btn-ghost:hover{background:var(--bg);color:var(--text)}
+.btn-sm{padding:5px 11px;font-size:12px}
+.btn-icon{width:32px;height:32px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:var(--radius)}
+.btns{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+
+/* Badges & Tags */
+.badge{display:inline-flex;align-items:center;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:600;letter-spacing:0.02em}
+.badge-pending{background:var(--amber-bg);color:var(--amber-text)}
+.badge-review{background:var(--blue-bg);color:var(--blue-text)}
+.badge-approved{background:var(--accent-bg);color:var(--accent-text)}
+.badge-adopted{background:var(--accent);color:#fff}
+.badge-rejected{background:var(--red-bg);color:var(--red-text)}
+.tag{display:inline-flex;align-items:center;padding:3px 9px;border-radius:5px;font-size:11px;font-weight:500;margin:2px;border:1px solid}
+.tag-process{background:#EBF5EF;color:#1A5C3A;border-color:#C5DFD0}
+.tag-delivery{background:#EBF0F8;color:#1B4F8A;border-color:#BACCE8}
+.tag-auto{background:#F0EBFA;color:#4A1A8B;border-color:#D0BDED}
+.tag-comm{background:#FDF3E0;color:#7A4A00;border-color:#EDCF9A}
+.tag-risk{background:#FAEAEA;color:#8B1A1A;border-color:#E8BBBB}
+.tag-hr{background:#FBF0F5;color:#7A1A4A;border-color:#E8BACE}
+
+/* Score bars */
+.score-row{display:flex;align-items:center;gap:8px;font-size:12px}
+.score-label{width:70px;color:var(--text3);flex-shrink:0}
+.score-track{flex:1;height:5px;background:var(--border);border-radius:3px;overflow:hidden}
+.score-fill{height:100%;border-radius:3px;background:var(--accent)}
+.score-val{width:24px;color:var(--text2);text-align:right;flex-shrink:0}
+
+/* Practice row in repo */
+.practice-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:16px 18px;margin-bottom:10px;transition:all .2s;cursor:pointer}
+.practice-card:hover{border-color:var(--border2);box-shadow:var(--shadow-md);transform:translateY(-1px)}
+.practice-title{font-size:14px;font-weight:600;color:var(--text);margin-bottom:3px}
+.practice-meta{font-size:12px;color:var(--text3);margin-bottom:8px}
+.practice-desc{font-size:13px;color:var(--text2);line-height:1.6;margin-bottom:10px}
+
+/* Review panel */
+.review-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:18px;margin-bottom:12px}
+.slider-group{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:12px 0}
+.slider-item label{font-size:11px;color:var(--text3);margin-bottom:4px;display:block;font-weight:600;text-transform:uppercase;letter-spacing:0.04em}
+input[type=range]{-webkit-appearance:none;height:4px;border-radius:2px;background:var(--border);outline:none;cursor:pointer;padding:0;border:none;box-shadow:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:var(--accent);cursor:pointer}
+.slider-val{font-size:12px;font-weight:600;color:var(--accent);text-align:right;margin-top:2px}
+
+/* Adoption tracker */
+.adoption-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px}
+.adoption-row:last-child{border-bottom:none}
+.adoption-proj{flex:1;color:var(--text2)}
+.prog-track{width:100px;height:6px;background:var(--border);border-radius:3px;overflow:hidden}
+.prog-fill{height:100%;border-radius:3px;background:var(--accent);transition:width .4s}
+
+/* Roadmap table */
+.roadmap-table{width:100%;border-collapse:separate;border-spacing:8px}
+.roadmap-stage{padding:10px 14px;border-radius:var(--radius);font-size:12px;font-weight:600;color:#fff;text-align:center}
+.roadmap-month-hdr{padding:10px;border-radius:var(--radius);font-size:12px;font-weight:700;text-align:center;color:#fff}
+.roadmap-cell{border:1px solid var(--border);border-radius:var(--radius);padding:10px 12px;font-size:12px;color:var(--text2);background:var(--surface);vertical-align:top}
+.roadmap-cell .status-icon{margin-right:6px}
+
+/* AI Box */
+.ai-response{background:linear-gradient(135deg,#EBF5EF 0%,#EBF0F8 100%);border:1px solid #C5DFD0;border-radius:var(--radius-lg);padding:14px 16px;margin-top:12px}
+.ai-response-header{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--accent);margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.ai-response-body{font-size:13px;color:var(--text);line-height:1.7}
+.ai-thinking{display:flex;align-items:center;gap:8px;padding:12px;color:var(--text2);font-size:13px}
+.dot-pulse{display:flex;gap:4px}
+.dot-pulse span{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pulse 1.2s ease-in-out infinite}
+.dot-pulse span:nth-child(2){animation-delay:.2s}
+.dot-pulse span:nth-child(3){animation-delay:.4s}
+@keyframes pulse{0%,100%{opacity:.3;transform:scale(0.8)}50%{opacity:1;transform:scale(1)}}
+
+/* Tabs */
+.tab-bar{display:flex;gap:2px;border-bottom:1px solid var(--border);margin-bottom:20px}
+.tab{padding:8px 16px;cursor:pointer;font-size:13px;font-weight:500;color:var(--text3);border-bottom:2px solid transparent;margin-bottom:-1px;transition:all .15s}
+.tab:hover{color:var(--text)}
+.tab.active{color:var(--accent);border-bottom-color:var(--accent)}
+
+/* Search + filter bar */
+.filter-bar{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;align-items:center}
+.filter-bar input{flex:1;min-width:160px}
+.filter-bar select{width:auto;min-width:130px}
+
+/* Toast */
+.toast{position:fixed;bottom:24px;right:24px;background:var(--text);color:#fff;padding:12px 18px;border-radius:var(--radius-lg);font-size:13px;font-weight:500;box-shadow:var(--shadow-md);z-index:999;transform:translateY(80px);opacity:0;transition:all .3s}
+.toast.show{transform:translateY(0);opacity:1}
+.toast.success{background:var(--accent)}
+
+/* Empty state */
+.empty{text-align:center;padding:40px;color:var(--text3);font-size:13px}
+.empty svg{width:40px;height:40px;margin:0 auto 12px;display:block;opacity:0.3}
+
+/* Voting */
+.vote-bar{display:flex;align-items:center;gap:10px;margin-top:10px}
+.vote-btn{width:30px;height:30px;border-radius:50%;border:1px solid var(--border2);background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:13px;transition:all .15s;font-family:inherit}
+.vote-btn:hover{border-color:var(--accent);color:var(--accent)}
+.vote-btn.voted{background:var(--accent-bg);border-color:var(--accent);color:var(--accent)}
+.vote-count{font-size:12px;font-weight:600;color:var(--text2)}
+
+/* Panels */
+.panel{display:none}
+.panel.active{display:block}
+
+/* Detail Modal */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.4);z-index:100;display:none;align-items:flex-start;justify-content:center;padding:40px 20px;overflow-y:auto}
+.modal-overlay.open{display:flex}
+.modal{background:var(--surface);border-radius:var(--radius-lg);padding:28px;width:100%;max-width:680px;box-shadow:var(--shadow-md);position:relative}
+.modal-close{position:absolute;top:16px;right:16px;background:none;border:none;cursor:pointer;color:var(--text3);font-size:18px;line-height:1}
+.modal-close:hover{color:var(--text)}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.detail-item label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--text3);display:block;margin-bottom:4px}
+.detail-item p{font-size:13px;color:var(--text);line-height:1.6}
+
+/* Notification dot */
+.notif{width:8px;height:8px;border-radius:50%;background:var(--red);display:inline-block;margin-left:4px;flex-shrink:0}
+
+/* Responsive */
+@media(max-width:768px){
+  .app{grid-template-columns:1fr}
+  .sidebar{display:none}
+  .metrics{grid-template-columns:1fr 1fr}
+  .form-grid,.form-grid-3,.slider-group{grid-template-columns:1fr}
+}
+
+/* Animations */
+.fade-in{animation:fadeIn .3s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* Login / Role Select Screen */
+.login-screen{position:fixed;inset:0;background:var(--bg);z-index:200;display:flex;align-items:center;justify-content:center;padding:24px}
+.login-box{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:40px;width:100%;max-width:480px;box-shadow:var(--shadow-md)}
+.login-logo{font-size:22px;font-weight:700;letter-spacing:-0.02em;margin-bottom:6px}
+.login-sub{font-size:13px;color:var(--text3);margin-bottom:32px}
+.role-card{border:1.5px solid var(--border);border-radius:var(--radius-lg);padding:16px 18px;margin-bottom:10px;cursor:pointer;transition:all .2s;display:flex;align-items:flex-start;gap:14px}
+.role-card:hover{border-color:var(--accent);background:var(--accent-bg)}
+.role-card.selected{border-color:var(--accent);background:var(--accent-bg)}
+.role-icon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.role-name{font-size:14px;font-weight:600;margin-bottom:3px}
+.role-desc{font-size:12px;color:var(--text3);line-height:1.5}
+.role-access{margin-top:8px;display:flex;flex-wrap:wrap;gap:4px}
+.role-access span{font-size:10px;padding:2px 7px;border-radius:20px;background:var(--bg);color:var(--text3);border:1px solid var(--border)}
+.login-btn{width:100%;padding:12px;background:var(--accent);color:#fff;border:none;border-radius:var(--radius);font-size:14px;font-weight:600;cursor:pointer;margin-top:16px;font-family:'DM Sans',sans-serif;transition:background .15s}
+.login-btn:hover{background:#144d30}
+.login-btn:disabled{opacity:0.5;cursor:not-allowed}
+
+/* Role switcher in sidebar */
+.role-switcher{padding:12px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;cursor:pointer;transition:background .15s}
+.role-switcher:hover{background:var(--bg)}
+.role-avatar{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0}
+.role-switcher-name{font-size:12px;font-weight:600;color:var(--text)}
+.role-switcher-role{font-size:11px;color:var(--text3)}
+.switch-btn{margin-left:auto;font-size:10px;color:var(--accent);font-weight:600;text-decoration:none;background:none;border:none;cursor:pointer;font-family:'DM Sans',sans-serif}
+
+/* Nav permission lock */
+.nav-item.locked{opacity:0.35;pointer-events:none;cursor:not-allowed}
+.nav-item.locked::after{content:'🔒';margin-left:auto;font-size:11px}
+
+/* My Submissions banner */
+.submission-banner{background:var(--accent-bg);border:1px solid #C5DFD0;border-radius:var(--radius-lg);padding:14px 18px;margin-bottom:16px;display:flex;align-items:center;gap:12px;font-size:13px}
+.submission-banner svg{flex-shrink:0;color:var(--accent-text)}
+
+/* Status timeline */
+.status-timeline{display:flex;align-items:center;gap:0;margin:10px 0}
+.st-step{display:flex;align-items:center;gap:0}
+.st-dot{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0;border:2px solid}
+.st-dot.done{background:var(--accent);border-color:var(--accent);color:#fff}
+.st-dot.active{background:var(--blue-bg);border-color:var(--blue);color:var(--blue-text)}
+.st-dot.wait{background:var(--bg);border-color:var(--border2);color:var(--text3)}
+.st-line{width:28px;height:2px;background:var(--border)}
+.st-line.done{background:var(--accent)}
+.st-label{font-size:10px;color:var(--text3);margin-top:4px;text-align:center;white-space:nowrap}
+
+/* Role badge */
+.role-badge-pill{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:600}
+</style>
+</head>
+<body>
+
+<!-- ===== LOGIN SCREEN ===== -->
+<div class="login-screen" id="login-screen">
+  <div class="login-box">
+
+    <!-- Login view -->
+    <div id="login-view">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:6px">
+        <div style="width:38px;height:38px;background:var(--accent);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px">🏛️</div>
+        <div>
+          <div class="login-logo" style="margin-bottom:0">BP Hub</div>
+          <div class="login-sub" style="margin-bottom:0">Best Practices Governance Portal</div>
+        </div>
+      </div>
+      <div style="height:1px;background:var(--border);margin:20px 0"></div>
+
+      <div style="font-size:13px;font-weight:600;color:var(--text2);margin-bottom:12px">Sign in to your account</div>
+
+      <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:14px">
+        <div class="field"><label>Email / Username</label><input id="login-email" type="text" placeholder="e.g. ravi.kumar@company.com" onkeydown="if(event.key==='Enter')doLogin()"/></div>
+        <div class="field">
+          <label>Password</label>
+          <div style="position:relative">
+            <input id="login-pass" type="password" placeholder="Enter your password" onkeydown="if(event.key==='Enter')doLogin()" style="padding-right:40px"/>
+            <button onclick="togglePassVis()" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--text3);font-size:13px" id="pass-vis-btn">👁</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="login-error" style="display:none;background:var(--red-bg);color:var(--red-text);padding:9px 12px;border-radius:var(--radius);font-size:13px;margin-bottom:12px"></div>
+
+      <button class="login-btn" onclick="doLogin()">Sign In →</button>
+
+      <div style="margin-top:16px;padding:12px;background:var(--bg);border-radius:var(--radius);font-size:12px;color:var(--text3);line-height:1.7">
+        <b style="color:var(--text2)">Default credentials (change after first login):</b><br/>
+        👑 Admin: <code>admin@bphub.org</code> / <code>Admin@123</code><br/>
+        👔 Manager: <code>manager@bphub.org</code> / <code>Manager@123</code><br/>
+        📋 Auditor: <code>auditor@bphub.org</code> / <code>Auditor@123</code>
+      </div>
+    </div>
+
+    <!-- Admin: Manage Users view (shown after login as admin) -->
+    <div id="manage-users-view" style="display:none">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+        <div style="font-size:16px;font-weight:600">User Management</div>
+        <button class="btn btn-sm" onclick="showLoginView()">← Back to login</button>
+      </div>
+      <div id="users-table"></div>
+      <div style="margin-top:16px;border-top:1px solid var(--border);padding-top:16px">
+        <div style="font-size:13px;font-weight:600;margin-bottom:10px">Add New User</div>
+        <div class="form-grid" style="gap:10px;margin-bottom:10px">
+          <div class="field"><label>Full Name</label><input id="nu-name" placeholder="e.g. Priya Shah"/></div>
+          <div class="field"><label>Email</label><input id="nu-email" placeholder="priya@company.com"/></div>
+          <div class="field"><label>Password</label><input id="nu-pass" type="password" placeholder="Minimum 8 chars"/></div>
+          <div class="field"><label>Role</label>
+            <select id="nu-role"><option value="auditor">Auditor</option><option value="manager">Manager</option><option value="leadership">Leadership/Admin</option></select>
+          </div>
+        </div>
+        <div id="add-user-error" style="display:none;color:var(--red-text);font-size:12px;margin-bottom:8px"></div>
+        <button class="btn btn-primary btn-sm" onclick="addUser()">Add User</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="app" id="main-app" style="display:none">
+<!-- Sidebar -->
+<aside class="sidebar">
+  <div class="logo">
+    <div class="logo-mark">BP Hub</div>
+    <div class="logo-sub">Best Practices Governance</div>
+  </div>
+
+  <!-- Role Switcher -->
+  <div class="role-switcher">
+    <div class="role-avatar" id="sidebar-avatar" style="background:#EBF5EF">📋</div>
+    <div style="flex:1;min-width:0">
+      <div class="role-switcher-name" id="sidebar-name" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Auditor</div>
+      <div class="role-switcher-role" id="sidebar-role" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Internal Audit Team</div>
+    </div>
+    <button class="switch-btn" onclick="doLogout()">Logout ↗</button>
+  </div>
+
+  <div style="padding:12px 0" id="sidebar-nav">
+    <!-- injected by JS based on role -->
+  </div>
+
+  <div class="sidebar-footer">
+    <div class="month-pill" id="current-month-pill">Month 1 · Identify</div>
+    <div style="margin-top:6px">Org-wide governance active</div>
+    <div style="margin-top:8px;display:flex;gap:4px;flex-wrap:wrap" id="sidebar-access-tags"></div>
+  </div>
+</aside>
+
+<!-- Main Content -->
+<main class="main">
+
+<!-- ===== CAPTURE PANEL ===== -->
+<div id="panel-capture" class="panel active fade-in">
+  <div class="page-header">
+    <div>
+      <div class="page-title">Capture Best Practice</div>
+      <div class="page-desc">Document a practice observed during internal audit</div>
+    </div>
+    <div class="btns">
+      <button class="btn" onclick="clearCaptureForm()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+        Clear
+      </button>
+      <button class="btn btn-primary" onclick="submitPractice()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        Submit Practice
+      </button>
+    </div>
+  </div>
+
+  <div class="metrics">
+    <div class="metric"><div class="metric-val" id="m-captured">0</div><div class="metric-lbl">Captured</div><div class="metric-delta">This session</div></div>
+    <div class="metric"><div class="metric-val" id="m-review">0</div><div class="metric-lbl">Under Review</div><div class="metric-delta">Awaiting managers</div></div>
+    <div class="metric"><div class="metric-val" id="m-approved">0</div><div class="metric-lbl">Approved</div><div class="metric-delta">Org-level</div></div>
+    <div class="metric"><div class="metric-val" id="m-adopted">0</div><div class="metric-lbl">Adopted</div><div class="metric-delta">Across projects</div></div>
+  </div>
+
+  <div class="card" style="margin-bottom:14px">
+    <div class="section-label">Project Information</div>
+    <div class="form-grid" style="margin-bottom:14px">
+      <div class="field"><label>Project Name *</label><input id="f-proj" placeholder="e.g. TCS Fintech Q1 Audit"/></div>
+      <div class="field"><label>Project Manager</label><input id="f-pm" placeholder="Full name"/></div>
+      <div class="field"><label>Type of Project</label>
+        <select id="f-type"><option>T&M</option><option>Fixed Bid</option><option>Retainer</option><option>Internal</option><option>Offshore</option></select>
+      </div>
+      <div class="field"><label>Domain</label>
+        <select id="f-domain"><option>HR & Training</option><option>Payroll</option><option>Finance</option><option>Banking</option><option>Healthcare</option><option>Retail</option><option>Manufacturing</option><option>IT Services</option><option>Telecom</option><option>Insurance</option></select>
+      </div>
+      <div class="field"><label>Date</label><input type="date" id="f-date"/></div>
+      <div class="field"><label>Phase of Project</label>
+        <select id="f-phase"><option>Planning</option><option>Design</option><option>Development</option><option>Test Management</option><option>UAT</option><option>Go-Live</option><option>Closure</option></select>
+      </div>
+      <div class="field"><label>Task</label><input id="f-task" placeholder="e.g. Test Creation/Execution"/></div>
+      <div class="field"><label>Sub Task</label><input id="f-subtask" placeholder="e.g. Defect Logging"/></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:14px">
+    <div class="section-label">Practice Details</div>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="field"><label>Practice Name *</label><input id="f-name" placeholder="Short, memorable name for this practice"/></div>
+      <div class="field"><label>Practice Description</label><textarea id="f-desc" style="min-height:80px" placeholder="Detailed description of what was observed and done..."></textarea></div>
+      <div class="form-grid">
+        <div class="field"><label>Benefits</label><textarea id="f-benefits" placeholder="Value delivered, time saved, quality improved..."></textarea></div>
+        <div class="field"><label>Demonstrated Benefits</label><textarea id="f-demo" placeholder="Measurable outcomes observed in this project..."></textarea></div>
+      </div>
+      <div class="field"><label>Implementation Steps</label><textarea id="f-steps" style="min-height:90px" placeholder="Step 1: ...&#10;Step 2: ...&#10;Step 3: ..."></textarea></div>
+      <div class="form-grid">
+        <div class="field"><label>Examples</label><textarea id="f-examples" placeholder="Real examples, screenshots, ticket IDs..."></textarea></div>
+        <div class="field"><label>References / Links</label><textarea id="f-refs" placeholder="Jira IDs, Confluence links, docs, tools..."></textarea></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:14px">
+    <div class="section-label">Classification & Potential</div>
+    <div class="form-grid-3" style="margin-bottom:14px">
+      <div class="field"><label>Category</label>
+        <select id="f-category">
+          <option>Process Quality</option><option>Delivery</option><option>Automation</option>
+          <option>Communication</option><option>Risk Management</option><option>HR & Training</option>
+        </select>
+      </div>
+      <div class="field"><label>Org-Wide Adoption Potential</label>
+        <select id="f-adopt"><option value="Y-High">Y — High Potential</option><option value="Y-Med">Y — Medium Potential</option><option value="N">N — Project Specific</option></select>
+      </div>
+      <div class="field"><label>Effort to Implement</label>
+        <select id="f-effort"><option value="1">Very Low</option><option value="2">Low</option><option value="3" selected>Medium</option><option value="4">High</option><option value="5">Very High</option></select>
+      </div>
+    </div>
+    <div>
+      <label style="font-size:11px;font-weight:600;color:var(--text2);letter-spacing:0.03em;text-transform:uppercase;display:block;margin-bottom:8px">Additional Tags (click to select)</label>
+      <div id="tag-selector">
+        <span class="tag tag-process" style="cursor:pointer" onclick="toggleTag(this,'Process Quality')">Process Quality</span>
+        <span class="tag tag-delivery" style="cursor:pointer" onclick="toggleTag(this,'Delivery')">Delivery</span>
+        <span class="tag tag-auto" style="cursor:pointer" onclick="toggleTag(this,'Automation')">Automation</span>
+        <span class="tag tag-comm" style="cursor:pointer" onclick="toggleTag(this,'Communication')">Communication</span>
+        <span class="tag tag-risk" style="cursor:pointer" onclick="toggleTag(this,'Risk Management')">Risk Management</span>
+        <span class="tag tag-hr" style="cursor:pointer" onclick="toggleTag(this,'HR & Training')">HR & Training</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="btns" style="margin-bottom:12px">
+    <button class="btn" onclick="runAIAssist()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+      AI Assist — Enrich & Validate
+    </button>
+  </div>
+  <div id="ai-assist-box" style="display:none"></div>
+</div>
+
+<!-- ===== MY SUBMISSIONS PANEL ===== -->
+<div id="panel-mysubmissions" class="panel fade-in">
+  <div class="page-header">
+    <div>
+      <div class="page-title">My Submissions</div>
+      <div class="page-desc">All practices you submitted — track their review progress</div>
+    </div>
+    <button class="btn btn-primary btn-sm" onclick="goCapture()">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+      Capture New
+    </button>
+  </div>
+
+  <!-- Status Legend -->
+  <div class="card card-sm" style="margin-bottom:14px">
+    <div style="font-size:12px;font-weight:600;color:var(--text2);margin-bottom:10px">Practice Status Flow</div>
+    <div style="display:flex;align-items:flex-start;gap:0;overflow-x:auto;padding-bottom:4px">
+      <div style="text-align:center;min-width:80px">
+        <div class="st-dot done" style="margin:0 auto">✓</div>
+        <div class="st-label" style="color:var(--accent-text);font-weight:600">Submitted</div>
+      </div>
+      <div style="display:flex;align-items:center;padding-top:10px"><div class="st-line done"></div></div>
+      <div style="text-align:center;min-width:80px">
+        <div class="st-dot active" style="margin:0 auto">2</div>
+        <div class="st-label">Pending<br/>Review</div>
+      </div>
+      <div style="display:flex;align-items:center;padding-top:10px"><div class="st-line"></div></div>
+      <div style="text-align:center;min-width:80px">
+        <div class="st-dot wait" style="margin:0 auto">3</div>
+        <div class="st-label">Under<br/>Review</div>
+      </div>
+      <div style="display:flex;align-items:center;padding-top:10px"><div class="st-line"></div></div>
+      <div style="text-align:center;min-width:80px">
+        <div class="st-dot wait" style="margin:0 auto">4</div>
+        <div class="st-label">Manager<br/>Approved</div>
+      </div>
+      <div style="display:flex;align-items:center;padding-top:10px"><div class="st-line"></div></div>
+      <div style="text-align:center;min-width:80px">
+        <div class="st-dot wait" style="margin:0 auto">5</div>
+        <div class="st-label">Org-Wide<br/>Adopted</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="my-submissions-metrics" class="metrics" style="grid-template-columns:repeat(4,1fr);margin-bottom:16px"></div>
+
+  <div class="tab-bar">
+    <div class="tab active" onclick="mySubTab('all',this)">All My Practices</div>
+    <div class="tab" onclick="mySubTab('pending',this)">Pending Review</div>
+    <div class="tab" onclick="mySubTab('approved',this)">Approved / Adopted</div>
+  </div>
+  <div id="my-submissions-list"></div>
+</div>
+
+<!-- ===== REPOSITORY PANEL ===== -->
+<div id="panel-repository" class="panel fade-in">
+  <div class="page-header">
+    <div>
+      <div class="page-title">Practice Repository</div>
+      <div class="page-desc">All captured practices across projects</div>
+    </div>
+    <button class="btn btn-sm" onclick="exportCSV()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+      Export CSV
+    </button>
+  </div>
+  <div class="filter-bar">
+    <input placeholder="Search by name, project, description..." oninput="filterRepo(this.value)" style="flex:1;min-width:180px"/>
+    <select onchange="filterRepo(null,this.value,'cat')">
+      <option value="">All Categories</option>
+      <option>Process Quality</option><option>Delivery</option><option>Automation</option>
+      <option>Communication</option><option>Risk Management</option><option>HR & Training</option>
+    </select>
+    <select onchange="filterRepo(null,this.value,'status')">
+      <option value="">All Status</option>
+      <option>Pending</option><option>Under Review</option><option>Approved</option><option>Adopted</option>
+    </select>
+    <select onchange="filterRepo(null,this.value,'adopt')">
+      <option value="">All Potential</option>
+      <option value="Y">Org Potential</option><option value="N">Project Only</option>
+    </select>
+  </div>
+  <div id="repo-list"></div>
+</div>
+
+<!-- ===== REVIEW PANEL ===== -->
+<div id="panel-review" class="panel fade-in">
+  <div class="page-header">
+    <div>
+      <div class="page-title">Review & Score</div>
+      <div class="page-desc">Evaluate practices for org-wide adoption</div>
+    </div>
+  </div>
+  <div class="tab-bar">
+    <div class="tab active" onclick="reviewTab('pending',this)">Awaiting Review</div>
+    <div class="tab" onclick="reviewTab('approved',this)">Approved</div>
+    <div class="tab" onclick="reviewTab('all',this)">All</div>
+  </div>
+  <div id="review-list"></div>
+</div>
+
+<!-- ===== ADOPTION PANEL ===== -->
+<div id="panel-adoption" class="panel fade-in">
+  <div class="page-header">
+    <div>
+      <div class="page-title">Adoption Tracker</div>
+      <div class="page-desc">Track org-wide implementation of approved practices</div>
+    </div>
+    <button class="btn btn-sm" onclick="runOrgAnalysis()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3"/></svg>
+      AI Adoption Gap Analysis
+    </button>
+  </div>
+  <div id="adoption-content"></div>
+</div>
+
+<!-- ===== DASHBOARD PANEL ===== -->
+<div id="panel-dashboard" class="panel fade-in">
+  <div class="page-header">
+    <div>
+      <div class="page-title">Org Dashboard</div>
+      <div class="page-desc">Leadership view — coverage, health, impact</div>
+    </div>
+  </div>
+  <div id="dashboard-content"></div>
+</div>
+
+<!-- ===== ROADMAP PANEL ===== -->
+<div id="panel-roadmap" class="panel fade-in">
+  <div class="page-header">
+    <div>
+      <div class="page-title">90-Day Governance Roadmap</div>
+      <div class="page-desc">Best Practices Governance Model — Stage-Wise Progression</div>
+    </div>
+  </div>
+  <div class="card" style="overflow-x:auto">
+    <table class="roadmap-table">
+      <thead>
+        <tr>
+          <th style="width:130px"></th>
+          <th><div class="roadmap-month-hdr" style="background:#1B4F8A">Month 1</div></th>
+          <th><div class="roadmap-month-hdr" style="background:#5A3A9E">Month 2</div></th>
+          <th><div class="roadmap-month-hdr" style="background:#1A5C3A">Month 3</div></th>
+        </tr>
+      </thead>
+      <tbody id="roadmap-body"></tbody>
+    </table>
+  </div>
+  <div style="margin-top:16px;display:flex;gap:20px;font-size:12px;color:var(--text3);flex-wrap:wrap">
+    <span>✅ Completed &nbsp; 🔵 In Progress &nbsp; ⏳ Upcoming</span>
+  </div>
+</div>
+
+<!-- ===== AI ASSISTANT PANEL ===== -->
+<div id="panel-aiassist" class="panel fade-in">
+  <div class="page-header">
+    <div>
+      <div class="page-title">AI Assistant</div>
+      <div class="page-desc">Ask Claude anything about your practices, gaps, or org adoption</div>
+    </div>
+  </div>
+  <div class="card" style="margin-bottom:14px">
+    <div class="section-label">Quick Prompts</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn btn-sm" onclick="quickPrompt('Summarize all approved best practices and their org adoption potential')">Summarize approved practices</button>
+      <button class="btn btn-sm" onclick="quickPrompt('Which best practices have the highest impact and lowest implementation effort? Rank them.')">Rank by impact vs effort</button>
+      <button class="btn btn-sm" onclick="quickPrompt('What are the common themes or patterns across all captured best practices?')">Find common themes</button>
+      <button class="btn btn-sm" onclick="quickPrompt('Create a 30-day adoption plan for the top 3 approved practices')">30-day adoption plan</button>
+      <button class="btn btn-sm" onclick="quickPrompt('What gaps exist in our current best practices? Which areas need more coverage?')">Identify gaps</button>
+    </div>
+  </div>
+  <div class="card">
+    <div class="field" style="margin-bottom:12px">
+      <label>Ask anything about your practices</label>
+      <textarea id="ai-custom-q" style="min-height:80px" placeholder="e.g. Which practices should we prioritize for onboarding new project teams?"></textarea>
+    </div>
+    <button class="btn btn-primary" onclick="askCustom()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      Ask Claude
+    </button>
+    <div id="ai-assistant-response" style="margin-top:14px"></div>
+  </div>
+</div>
+
+<!-- ===== USER MANAGEMENT PANEL ===== -->
+<div id="panel-usermgmt" class="panel fade-in">
+  <div class="page-header">
+    <div>
+      <div class="page-title">User Management</div>
+      <div class="page-desc">Add, edit roles, reset passwords and manage access for all users</div>
+    </div>
+  </div>
+
+  <!-- Role Access Reference -->
+  <div class="card" style="margin-bottom:14px">
+    <div class="section-label">Role Access Matrix</div>
+    <div style="overflow-x:auto">
+      <table style="width:100%;border-collapse:collapse;font-size:12px">
+        <thead>
+          <tr style="background:var(--bg)">
+            <th style="padding:8px 12px;text-align:left;font-weight:600;color:var(--text3);border-bottom:1px solid var(--border)">Feature</th>
+            <th style="padding:8px 12px;text-align:center;font-weight:600;color:var(--accent-text);border-bottom:1px solid var(--border)">📋 Auditor</th>
+            <th style="padding:8px 12px;text-align:center;font-weight:600;color:var(--blue-text);border-bottom:1px solid var(--border)">👔 Manager</th>
+            <th style="padding:8px 12px;text-align:center;font-weight:600;color:var(--amber-text);border-bottom:1px solid var(--border)">🏢 Leadership</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${[
+            ['Capture Best Practice','✅','❌','✅'],
+            ['My Submissions — track review status','✅','❌','✅'],
+            ['Repository — view all practices','✅ View','✅ Full','✅ Full'],
+            ['Review & Score submitted practices','❌','✅','✅'],
+            ['Vote & Approve for org adoption','❌','✅','✅'],
+            ['Adoption Tracker — per project status','❌','✅','✅'],
+            ['Org Dashboard & Reports','❌','❌','✅'],
+            ['AI Assistant','❌','✅','✅'],
+            ['90-Day Roadmap','✅','✅','✅'],
+            ['User Management','❌','❌','✅'],
+            ['Export to CSV','✅','✅','✅'],
+          ].map(([f,a,m,l])=>`<tr style="border-bottom:1px solid var(--border)">
+            <td style="padding:8px 12px;color:var(--text2)">${f}</td>
+            <td style="padding:8px 12px;text-align:center">${a}</td>
+            <td style="padding:8px 12px;text-align:center">${m}</td>
+            <td style="padding:8px 12px;text-align:center">${l}</td>
+          </tr>`).join('')}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Users List -->
+  <div class="card" style="margin-bottom:14px">
+    <div class="section-label">All Users</div>
+    <div id="usermgmt-table"></div>
+  </div>
+
+  <!-- Add New User -->
+  <div class="card">
+    <div class="section-label">Add New User</div>
+    <div class="form-grid" style="gap:12px;margin-bottom:12px">
+      <div class="field"><label>Full Name *</label><input id="um-name" placeholder="e.g. Priya Shah"/></div>
+      <div class="field"><label>Email *</label><input id="um-email" type="email" placeholder="priya@company.com"/></div>
+      <div class="field"><label>Password * (min 8 chars)</label><input id="um-pass" type="password" placeholder="Temporary password"/></div>
+      <div class="field"><label>Role *</label>
+        <select id="um-role">
+          <option value="auditor">📋 Auditor — Capture & track practices</option>
+          <option value="manager">👔 Manager — Review & approve practices</option>
+          <option value="leadership">🏢 Leadership — Full access + User mgmt</option>
+        </select>
+      </div>
+    </div>
+    <div id="um-error" style="display:none;color:var(--red-text);font-size:12px;margin-bottom:10px;padding:8px 12px;background:var(--red-bg);border-radius:var(--radius)"></div>
+    <button class="btn btn-primary" onclick="addUserFromPanel()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="8.5" cy="7" r="4"/><path d="M20 8v6M23 11h-6"/></svg>
+      Add User
+    </button>
+  </div>
+</div>
+
+</main>
+</div><!-- end main-app -->
+
+<!-- Detail Modal -->
+<div class="modal-overlay" id="detail-modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ===== ROLE CONFIG =====
+const ROLES = {
+  auditor: {
+    label: 'Auditor', org: 'Internal Audit Team', emoji: '📋',
+    avatarBg: '#EBF5EF',
+    sections: [
+      { heading: 'My Work' },
+      { id:'capture', label:'Capture Practice', icon:'plus', badge:null },
+      { id:'mysubmissions', label:'My Submissions', icon:'list', badge:'my' },
+      { heading: 'Shared Access' },
+      { id:'repository', label:'Repository', icon:'folder', badge:'total' },
+      { id:'roadmap', label:'90-Day Roadmap', icon:'calendar', badge:null },
+    ],
+    locked: ['review','adoption','dashboard','aiassist']
+  },
+  manager: {
+    label: 'Manager', org: 'Review & Governance', emoji: '👔',
+    avatarBg: '#EBF0F8',
+    sections: [
+      { heading: 'Review' },
+      { id:'review', label:'Review & Score', icon:'check', badge:'pending' },
+      { id:'adoption', label:'Adoption Tracker', icon:'chart', badge:null },
+      { heading: 'Access' },
+      { id:'repository', label:'Repository', icon:'folder', badge:'total' },
+      { id:'aiassist', label:'AI Assistant', icon:'ai', badge:null },
+      { id:'roadmap', label:'90-Day Roadmap', icon:'calendar', badge:null },
+    ],
+    locked: ['capture','mysubmissions','dashboard']
+  },
+  leadership: {
+    label: 'Leadership', org: 'Org Admin · Full Access', emoji: '🏢',
+    avatarBg: '#FDF3E0',
+    sections: [
+      { heading: 'Auditor View' },
+      { id:'capture', label:'Capture Practice', icon:'plus', badge:null },
+      { id:'mysubmissions', label:'All Submissions', icon:'list', badge:'my' },
+      { heading: 'Manager View' },
+      { id:'review', label:'Review & Score', icon:'check', badge:'pending' },
+      { id:'adoption', label:'Adoption Tracker', icon:'chart', badge:null },
+      { heading: 'Org Level' },
+      { id:'dashboard', label:'Dashboard', icon:'grid', badge:null },
+      { id:'repository', label:'Repository', icon:'folder', badge:'total' },
+      { id:'aiassist', label:'AI Assistant', icon:'ai', badge:null },
+      { id:'roadmap', label:'90-Day Roadmap', icon:'calendar', badge:null },
+      { id:'usermgmt', label:'User Management', icon:'users', badge:null },
+    ],
+    locked: []
+  }
+};
+
+const ICONS = {
+  plus: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>`,
+  list: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>`,
+  folder: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg>`,
+  check: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`,
+  chart: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>`,
+  grid: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>`,
+  ai: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>`,
+  calendar: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>`,
+  users: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>`,
+};
+
+// ===== USER STORE =====
+const USERS_KEY = 'bp_hub_users_v1';
+const DEFAULT_USERS = [
+  { id:'u1', name:'Org Admin', email:'admin@bphub.org', password:'Admin@123', role:'leadership', active:true, createdAt:'2025-05-01', lastLogin:null },
+  { id:'u2', name:'Review Manager', email:'manager@bphub.org', password:'Manager@123', role:'manager', active:true, createdAt:'2025-05-01', lastLogin:null },
+  { id:'u3', name:'Lead Auditor', email:'auditor@bphub.org', password:'Auditor@123', role:'auditor', active:true, createdAt:'2025-05-01', lastLogin:null },
+];
+
+function loadUsers(){ try{ const s=localStorage.getItem(USERS_KEY); if(s) return JSON.parse(s); } catch(e){} localStorage.setItem(USERS_KEY,JSON.stringify(DEFAULT_USERS)); return JSON.parse(JSON.stringify(DEFAULT_USERS)); }
+function saveUsers(u){ try{ localStorage.setItem(USERS_KEY,JSON.stringify(u)); } catch(e){} }
+
+let users = loadUsers();
+
+// ===== DATA STORE — FRESH START =====
+const STORAGE_KEY = 'bp_hub_practices_v3';  // v3 = fresh, no seed data
+
+function loadPractices(){ try{ const s=localStorage.getItem(STORAGE_KEY); if(s) return JSON.parse(s); } catch(e){} return []; }
+function savePractices(d){ try{ localStorage.setItem(STORAGE_KEY,JSON.stringify(d)); } catch(e){} }
+
+let practices = loadPractices();
+let currentUser = null;
+let currentRole = null;
+let selectedTags = [];
+let repoFilter = {q:'',cat:'',status:'',adopt:''};
+let reviewTabState = 'pending';
+let mySubTabState = 'all';
+
+// ===== LOGIN =====
+function togglePassVis(){
+  const f=document.getElementById('login-pass');
+  const b=document.getElementById('pass-vis-btn');
+  f.type = f.type==='password' ? 'text' : 'password';
+  b.textContent = f.type==='password' ? '👁' : '🙈';
+}
+
+function showLoginView(){
+  document.getElementById('login-view').style.display='block';
+  document.getElementById('manage-users-view').style.display='none';
+}
+
+function doLogin(){
+  const email = document.getElementById('login-email').value.trim().toLowerCase();
+  const pass  = document.getElementById('login-pass').value;
+  const errEl = document.getElementById('login-error');
+  errEl.style.display='none';
+
+  if(!email || !pass){ errEl.textContent='Please enter your email and password.'; errEl.style.display='block'; return; }
+
+  const user = users.find(u => u.email.toLowerCase()===email && u.password===pass && u.active);
+  if(!user){ errEl.textContent='Invalid credentials or account disabled. Please try again.'; errEl.style.display='block'; return; }
+
+  // Update last login
+  user.lastLogin = new Date().toISOString();
+  saveUsers(users);
+
+  currentUser = user;
+  currentRole = user.role;
+  document.getElementById('login-screen').style.display='none';
+  document.getElementById('main-app').style.display='grid';
+  applyRole();
+  const firstPanel = ROLES[currentRole].sections.find(s=>s.id);
+  if(firstPanel) showPanelById(firstPanel.id);
+}
+
+function doLogout(){
+  currentUser = null; currentRole = null;
+  document.getElementById('main-app').style.display='none';
+  document.getElementById('login-screen').style.display='flex';
+  document.getElementById('login-email').value='';
+  document.getElementById('login-pass').value='';
+  document.getElementById('login-error').style.display='none';
+}
+
+function showLoginScreen(){ doLogout(); }
+
+// ===== USER MANAGEMENT =====
+function addUser(){
+  const name  = document.getElementById('nu-name').value.trim();
+  const email = document.getElementById('nu-email').value.trim().toLowerCase();
+  const pass  = document.getElementById('nu-pass').value;
+  const role  = document.getElementById('nu-role').value;
+  const errEl = document.getElementById('add-user-error');
+  errEl.style.display='none';
+
+  if(!name||!email||!pass){ errEl.textContent='All fields are required.'; errEl.style.display='block'; return; }
+  if(pass.length<8){ errEl.textContent='Password must be at least 8 characters.'; errEl.style.display='block'; return; }
+  if(users.find(u=>u.email.toLowerCase()===email)){ errEl.textContent='A user with this email already exists.'; errEl.style.display='block'; return; }
+
+  const newUser = { id:'u'+Date.now(), name, email, password:pass, role, active:true, createdAt:new Date().toISOString().split('T')[0], lastLogin:null };
+  users.push(newUser);
+  saveUsers(users);
+  ['nu-name','nu-email','nu-pass'].forEach(id=>{ document.getElementById(id).value=''; });
+  renderUsersTable();
+  showToast('User added: '+name, 'success');
+}
+
+function toggleUserActive(id){
+  const u=users.find(x=>x.id===id);
+  if(!u||u.email===currentUser?.email) return;
+  u.active=!u.active;
+  saveUsers(users);
+  renderUsersTable();
+}
+
+function deleteUser(id){
+  const u=users.find(x=>x.id===id);
+  if(!u||u.email===currentUser?.email){ showToast('Cannot delete your own account','error'); return; }
+  if(!confirm('Delete user '+u.name+'?')) return;
+  users=users.filter(x=>x.id!==id);
+  saveUsers(users);
+  renderUsersTable();
+  showToast('User deleted','success');
+}
+
+function resetPassword(id){
+  const u=users.find(x=>x.id===id);
+  if(!u) return;
+  const newPass=prompt('Set new password for '+u.name+' (min 8 chars):');
+  if(!newPass||newPass.length<8){ showToast('Password too short','error'); return; }
+  u.password=newPass;
+  saveUsers(users);
+  showToast('Password updated for '+u.name,'success');
+}
+
+function renderUsersTable(){
+  const roleEmoji={auditor:'📋',manager:'👔',leadership:'🏢'};
+  const roleLabel={auditor:'Auditor',manager:'Manager',leadership:'Leadership/Admin'};
+  document.getElementById('users-table').innerHTML=`
+    <div style="border:1px solid var(--border);border-radius:var(--radius);overflow:hidden">
+      <div style="display:grid;grid-template-columns:1fr 1fr 100px 90px 90px;gap:0;background:var(--bg);padding:8px 12px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:var(--text3)">
+        <span>Name / Email</span><span>Role</span><span>Status</span><span>Last Login</span><span>Actions</span>
+      </div>
+      ${users.map(u=>`
+        <div style="display:grid;grid-template-columns:1fr 1fr 100px 90px 90px;gap:0;padding:10px 12px;border-top:1px solid var(--border);align-items:center;font-size:12px;background:${u.active?'var(--surface)':'var(--bg)'}">
+          <div><div style="font-weight:600">${u.name}</div><div style="color:var(--text3)">${u.email}</div></div>
+          <div>${roleEmoji[u.role]} ${roleLabel[u.role]}</div>
+          <div><span class="badge ${u.active?'badge-approved':'badge-rejected'}">${u.active?'Active':'Disabled'}</span></div>
+          <div style="color:var(--text3)">${u.lastLogin?u.lastLogin.split('T')[0]:'Never'}</div>
+          <div style="display:flex;gap:4px;flex-wrap:wrap">
+            <button class="btn btn-sm" style="font-size:10px;padding:3px 7px" onclick="toggleUserActive('${u.id}')">${u.active?'Disable':'Enable'}</button>
+            <button class="btn btn-sm" style="font-size:10px;padding:3px 7px" onclick="resetPassword('${u.id}')">Reset PW</button>
+            <button class="btn btn-sm" style="font-size:10px;padding:3px 7px;color:var(--red-text);border-color:var(--red-bg)" onclick="deleteUser('${u.id}')">Delete</button>
+          </div>
+        </div>`).join('')}
+    </div>`;
+}
+
+function applyRole(){
+  const role = ROLES[currentRole];
+  document.getElementById('sidebar-avatar').textContent = role.emoji;
+  document.getElementById('sidebar-avatar').style.background = role.avatarBg;
+  document.getElementById('sidebar-name').textContent = currentUser ? currentUser.name : role.label;
+  document.getElementById('sidebar-role').textContent = currentUser ? currentUser.email : role.org;
+
+  // Build nav
+  const nav = document.getElementById('sidebar-nav');
+  nav.innerHTML = '';
+  role.sections.forEach(s => {
+    if(s.heading){
+      nav.innerHTML += `<div class="nav-section">${s.heading}</div>`;
+    } else {
+      const pendingCount = practices.filter(p=>p.status==='Pending'||p.status==='Under Review').length;
+      const totalCount = practices.length;
+      const myCount = practices.filter(p=>p.submittedBy===(currentUser?currentUser.id:'')).length;
+      let badgeHtml = '';
+      if(s.badge==='pending' && pendingCount>0) badgeHtml = `<span class="nav-badge">${pendingCount}</span>`;
+      if(s.badge==='total') badgeHtml = `<span class="nav-badge" style="background:var(--text3)">${totalCount}</span>`;
+      if(s.badge==='my') badgeHtml = `<span class="nav-badge" style="background:var(--blue)">${myCount||totalCount}</span>`;
+      nav.innerHTML += `<div class="nav-item" id="nav-${s.id}" onclick="showPanelById('${s.id}')">${ICONS[s.icon]||''}${s.label}${badgeHtml}</div>`;
+    }
+  });
+
+  // Access tags in footer
+  const tags = document.getElementById('sidebar-access-tags');
+  tags.innerHTML = '';
+  if(currentRole==='leadership') tags.innerHTML = '<span style="font-size:10px;color:var(--accent-text);font-weight:600">🔓 Full org access</span>';
+  else if(currentRole==='manager') tags.innerHTML = '<span style="font-size:10px;color:var(--blue-text);font-weight:600">👔 Review & Approve access</span>';
+  else tags.innerHTML = '<span style="font-size:10px;color:var(--text3);font-weight:600">📋 Auditor access</span>';
+
+  updateMetrics();
+}
+
+// ===== NAV =====
+function showPanel(id, el){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById('panel-'+id).classList.add('active');
+  if(el) el.classList.add('active');
+  updateMetrics();
+  if(id==='repository') renderRepo();
+  if(id==='review') renderReview();
+  if(id==='adoption') renderAdoption();
+  if(id==='dashboard') renderDashboard();
+  if(id==='roadmap') renderRoadmap();
+  if(id==='mysubmissions') renderMySubmissions();
+  if(id==='usermgmt') renderUserMgmt();
+}
+
+function showPanelById(id){
+  const navEl = document.getElementById('nav-'+id);
+  showPanel(id, navEl);
+}
+
+function goCapture(){
+  showPanelById('capture');
+}
+
+// ===== METRICS =====
+function updateMetrics(){
+  const all = practices;
+  document.getElementById('m-captured').textContent = all.length;
+  document.getElementById('m-review').textContent = all.filter(p=>p.status==='Under Review').length;
+  document.getElementById('m-approved').textContent = all.filter(p=>p.status==='Approved').length;
+  document.getElementById('m-adopted').textContent = all.filter(p=>p.status==='Adopted').length;
+}
+
+// ===== TAGS =====
+function toggleTag(el,tag){
+  const idx=selectedTags.indexOf(tag);
+  if(idx>-1){selectedTags.splice(idx,1);el.style.opacity='0.4';}
+  else{selectedTags.push(tag);el.style.opacity='1';}
+}
+
+// ===== CAPTURE =====
+function clearCaptureForm(){
+  ['f-proj','f-pm','f-task','f-subtask','f-name','f-desc','f-benefits','f-demo','f-steps','f-examples','f-refs'].forEach(id=>{
+    const el=document.getElementById(id);if(el)el.value='';
+  });
+  selectedTags=[];
+  document.querySelectorAll('#tag-selector .tag').forEach(t=>t.style.opacity='1');
+  document.getElementById('ai-assist-box').style.display='none';
+}
+
+function submitPractice(){
+  const proj=document.getElementById('f-proj').value.trim();
+  const name=document.getElementById('f-name').value.trim();
+  if(!proj||!name){showToast('Please fill in Project Name and Practice Name','error');return;}
+  const p={
+    id:Date.now(),project:proj,pm:document.getElementById('f-pm').value||'—',
+    type:document.getElementById('f-type').value,domain:document.getElementById('f-domain').value,
+    date:document.getElementById('f-date').value||new Date().toISOString().split('T')[0],
+    phase:document.getElementById('f-phase').value,task:document.getElementById('f-task').value||'—',
+    subtask:document.getElementById('f-subtask').value||'—',name,
+    desc:document.getElementById('f-desc').value||'—',benefits:document.getElementById('f-benefits').value||'—',
+    demo:document.getElementById('f-demo').value||'—',steps:document.getElementById('f-steps').value||'—',
+    examples:document.getElementById('f-examples').value||'—',refs:document.getElementById('f-refs').value||'—',
+    category:document.getElementById('f-category').value,adopt:document.getElementById('f-adopt').value,
+    effort:document.getElementById('f-effort').value,status:'Pending',
+    scores:{impact:3,effort:parseInt(document.getElementById('f-effort').value),feasibility:3},
+    votes:{up:0,down:0},tags:selectedTags.length?selectedTags:[document.getElementById('f-category').value],
+    adoptionMap:{'HR Portal':'Not Started','Fintech Core':'Not Started','Retail App':'Not Started','Banking Suite':'Not Started'},
+    submittedBy: currentUser ? currentUser.id : 'unknown',
+    submittedByName: currentUser ? currentUser.name : 'Unknown',
+    created:Date.now()
+  };
+  practices.push(p);savePractices(practices);updateMetrics();
+  showToast('✓ Practice submitted! View it in My Submissions →','success');
+  clearCaptureForm();
+  // Show a banner pointing to My Submissions
+  const box=document.getElementById('ai-assist-box');
+  box.style.display='block';
+  box.innerHTML=`<div class="submission-banner"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><div><b>"${name}"</b> submitted successfully! <button class="btn btn-sm btn-primary" style="margin-left:10px" onclick="showPanelById('mysubmissions')">View in My Submissions →</button></div></div>`;
+}
+
+// ===== MY SUBMISSIONS =====
+let mySubTabFilter = 'all';
+
+function mySubTab(tab, el){
+  mySubTabFilter = tab;
+  document.querySelectorAll('.tab-bar .tab').forEach(t=>t.classList.remove('active'));
+  if(el) el.classList.add('active');
+  renderMySubmissions();
+}
+
+function renderMySubmissions(){
+  // Leadership sees all; others see only their own
+  let list = currentRole==='leadership' ? practices : practices.filter(p=>p.submittedBy===(currentUser?currentUser.id:''));
+  if(mySubTabFilter==='pending') list=list.filter(p=>p.status==='Pending'||p.status==='Under Review');
+  if(mySubTabFilter==='approved') list=list.filter(p=>p.status==='Approved'||p.status==='Adopted');
+
+  // Metrics
+  const myAll = currentRole==='leadership' ? practices : practices.filter(p=>p.submittedBy===currentRole||!p.submittedBy);
+  document.getElementById('my-submissions-metrics').innerHTML=`
+    <div class="metric"><div class="metric-val">${myAll.length}</div><div class="metric-lbl">Total Submitted</div></div>
+    <div class="metric"><div class="metric-val">${myAll.filter(p=>p.status==='Pending').length}</div><div class="metric-lbl">Pending Review</div><div class="metric-delta">Awaiting managers</div></div>
+    <div class="metric"><div class="metric-val">${myAll.filter(p=>p.status==='Under Review').length}</div><div class="metric-lbl">Under Review</div><div class="metric-delta">Managers scoring</div></div>
+    <div class="metric"><div class="metric-val">${myAll.filter(p=>p.status==='Approved'||p.status==='Adopted').length}</div><div class="metric-lbl">Approved</div><div class="metric-delta">Org-level</div></div>`;
+
+  const el=document.getElementById('my-submissions-list');
+  if(!list.length){
+    el.innerHTML=`<div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>No submissions found.<br/><button class="btn btn-primary btn-sm" style="margin-top:12px" onclick="goCapture()">Capture your first practice →</button></div>`;
+    return;
+  }
+
+  const statusSteps=['Pending','Under Review','Approved','Adopted'];
+  el.innerHTML=list.sort((a,b)=>b.created-a.created).map(p=>{
+    const stepIdx=statusSteps.indexOf(p.status);
+    const timelineHtml=statusSteps.map((s,i)=>`
+      <div style="text-align:center;min-width:60px">
+        <div class="st-dot ${i<stepIdx?'done':i===stepIdx?'active':'wait'}" style="margin:0 auto;font-size:9px">${i<stepIdx?'✓':i+1}</div>
+        <div class="st-label">${s}</div>
+      </div>${i<statusSteps.length-1?`<div style="display:flex;align-items:center;padding-top:10px"><div class="st-line ${i<stepIdx?'done':''}"></div></div>`:''}`).join('');
+    return `<div class="practice-card" onclick="showDetail(${p.id})">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:8px">
+        <div style="flex:1">
+          <div class="practice-title">${p.name}</div>
+          <div class="practice-meta">${p.project} &nbsp;·&nbsp; ${p.domain} &nbsp;·&nbsp; ${p.date} &nbsp;·&nbsp; ${p.phase}</div>
+        </div>
+        <div style="text-align:right;flex-shrink:0">${statusBadge(p.status)}<div style="font-size:11px;margin-top:4px;color:${p.adopt.startsWith('Y')?'var(--accent-text)':'var(--text3)'}">${p.adopt.startsWith('Y')?'✓ Org Potential':'Project Only'}</div></div>
+      </div>
+      <div style="font-size:13px;color:var(--text2);margin-bottom:10px;line-height:1.5">${p.desc.substring(0,120)}${p.desc.length>120?'…':''}</div>
+      <div style="display:flex;align-items:flex-start;gap:0;margin-bottom:10px;overflow-x:auto">${timelineHtml}</div>
+      <div style="display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap">
+        <div><span class="tag ${getTagClass(p.category)}">${p.category}</span></div>
+        <div style="font-size:12px;color:var(--text3)">👍 ${p.votes.up} votes &nbsp;·&nbsp; Impact ${p.scores.impact}/5</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ===== HELPERS =====
+function getTagClass(cat){
+  const m={'Process Quality':'tag-process','Delivery':'tag-delivery','Automation':'tag-auto','Communication':'tag-comm','Risk Management':'tag-risk','HR & Training':'tag-hr'};
+  return m[cat]||'tag-process';
+}
+function statusBadge(s){
+  const m={Pending:'badge-pending','Under Review':'badge-review',Approved:'badge-approved',Adopted:'badge-adopted',Rejected:'badge-rejected'};
+  return `<span class="badge ${m[s]||'badge-pending'}">${s}</span>`;
+}
+function scoreBar(v,max=5){return `<div class="score-track"><div class="score-fill" style="width:${Math.round((v/max)*100)}%"></div></div>`;}
+
+// ===== REPOSITORY =====
+function filterRepo(q=null,val=null,field=null){
+  if(q!==null)repoFilter.q=q;
+  if(field==='cat')repoFilter.cat=val;
+  if(field==='status')repoFilter.status=val;
+  if(field==='adopt')repoFilter.adopt=val;
+  renderRepo();
+}
+function renderRepo(){
+  let list=practices;
+  if(repoFilter.q){const qq=repoFilter.q.toLowerCase();list=list.filter(p=>p.name.toLowerCase().includes(qq)||p.desc.toLowerCase().includes(qq)||p.project.toLowerCase().includes(qq)||(p.pm||'').toLowerCase().includes(qq));}
+  if(repoFilter.cat)list=list.filter(p=>p.category===repoFilter.cat);
+  if(repoFilter.status)list=list.filter(p=>p.status===repoFilter.status);
+  if(repoFilter.adopt)list=list.filter(p=>repoFilter.adopt==='Y'?p.adopt.startsWith('Y'):p.adopt==='N');
+  const el=document.getElementById('repo-list');
+  if(!list.length){el.innerHTML=`<div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>No practices found</div>`;return;}
+  el.innerHTML=list.map(p=>`
+    <div class="practice-card" onclick="showDetail(${p.id})">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:6px">
+        <div style="flex:1"><div class="practice-title">${p.name}</div><div class="practice-meta">${p.project} &nbsp;·&nbsp; ${p.pm} &nbsp;·&nbsp; ${p.domain} &nbsp;·&nbsp; ${p.date}</div></div>
+        <div style="text-align:right;flex-shrink:0">${statusBadge(p.status)}<div style="font-size:11px;margin-top:5px;color:${p.adopt.startsWith('Y')?'var(--accent-text)':'var(--text3)'}">${p.adopt.startsWith('Y')?'✓ Org Potential':'Project Only'}</div></div>
+      </div>
+      <div class="practice-desc">${p.desc.substring(0,140)}${p.desc.length>140?'…':''}</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
+        <div><span class="tag ${getTagClass(p.category)}">${p.category}</span>${(p.tags||[]).filter(t=>t!==p.category).map(t=>`<span class="tag ${getTagClass(t)}">${t}</span>`).join('')}</div>
+        <div style="display:flex;gap:16px;font-size:12px;color:var(--text3)"><span>Impact <b style="color:var(--text)">${p.scores.impact}/5</b></span><span>Feasibility <b style="color:var(--text)">${p.scores.feasibility}/5</b></span><span>Effort <b style="color:var(--text)">${p.scores.effort}/5</b></span></div>
+      </div>
+    </div>`).join('');
+}
+
+// ===== DETAIL MODAL =====
+function showDetail(id){
+  const p=practices.find(x=>x.id===id);if(!p)return;
+  const adoptRows=Object.entries(p.adoptionMap||{}).map(([proj,state])=>{
+    const colors={Adopted:`var(--accent-bg);color:var(--accent-text)`,'In Progress':`var(--blue-bg);color:var(--blue-text)`,Planned:`var(--amber-bg);color:var(--amber-text)`,'Not Started':`var(--bg);color:var(--text3)`};
+    return `<div class="adoption-row"><span class="adoption-proj">${proj}</span><span class="badge" style="background:${colors[state]||colors['Not Started']}">${state}</span></div>`;
+  }).join('');
+  document.getElementById('modal-content').innerHTML=`
+    <div style="margin-bottom:16px">
+      <div style="font-size:18px;font-weight:600;margin-bottom:6px">${p.name}</div>
+      <div style="font-size:12px;color:var(--text3);margin-bottom:10px">${p.project} &nbsp;·&nbsp; ${p.pm} &nbsp;·&nbsp; ${p.phase} &nbsp;·&nbsp; ${p.date}</div>
+      <div>${statusBadge(p.status)} &nbsp;<span class="tag ${getTagClass(p.category)}">${p.category}</span> &nbsp;<span style="font-size:12px;color:${p.adopt.startsWith('Y')?'var(--accent-text)':'var(--text3)'}">${p.adopt.startsWith('Y')?'✓ Org-Wide Potential':'Project Specific'}</span></div>
+    </div>
+    <div class="detail-grid">
+      <div class="detail-item"><label>Description</label><p>${p.desc}</p></div>
+      <div class="detail-item"><label>Benefits</label><p>${p.benefits}</p></div>
+      <div class="detail-item"><label>Demonstrated Benefits</label><p>${p.demo}</p></div>
+      <div class="detail-item"><label>References</label><p>${p.refs}</p></div>
+    </div>
+    <div style="margin-top:16px"><label style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--text3);display:block;margin-bottom:8px">Implementation Steps</label><div style="font-size:13px;color:var(--text);white-space:pre-line;line-height:1.7;background:var(--bg);padding:12px;border-radius:var(--radius)">${p.steps}</div></div>
+    <div style="margin-top:16px;font-size:13px">
+      <div class="score-row" style="margin-bottom:6px"><span class="score-label">Impact</span>${scoreBar(p.scores.impact)}<span class="score-val">${p.scores.impact}/5</span></div>
+      <div class="score-row" style="margin-bottom:6px"><span class="score-label">Feasibility</span>${scoreBar(p.scores.feasibility)}<span class="score-val">${p.scores.feasibility}/5</span></div>
+      <div class="score-row"><span class="score-label">Effort</span>${scoreBar(p.scores.effort)}<span class="score-val">${p.scores.effort}/5</span></div>
+    </div>
+    <div style="margin-top:16px"><div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--text3);margin-bottom:8px">Adoption Across Projects</div>${adoptRows}</div>
+    <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn btn-sm" onclick="generateAdoptionPlan(${p.id})">AI Adoption Plan</button>
+      ${(currentRole==='manager'||currentRole==='leadership')&&(p.status==='Pending'||p.status==='Under Review')?`<button class="btn btn-primary btn-sm" onclick="approvePractice(${p.id});closeModal()">Approve for Org</button>`:''}
+    </div>
+    <div id="modal-ai-box" style="margin-top:12px"></div>`;
+  document.getElementById('detail-modal').classList.add('open');
+}
+function closeModal(){document.getElementById('detail-modal').classList.remove('open');}
+document.getElementById('detail-modal').addEventListener('click',function(e){if(e.target===this)closeModal();});
+
+// ===== REVIEW =====
+function reviewTab(tab,el){
+  reviewTabState=tab;
+  document.querySelectorAll('#panel-review .tab-bar .tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');renderReview();
+}
+function renderReview(){
+  let list=practices;
+  if(reviewTabState==='pending')list=practices.filter(p=>p.status==='Pending'||p.status==='Under Review');
+  else if(reviewTabState==='approved')list=practices.filter(p=>p.status==='Approved'||p.status==='Adopted');
+  const el=document.getElementById('review-list');
+  if(!list.length){el.innerHTML=`<div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>No practices in this category</div>`;return;}
+  el.innerHTML=list.map(p=>`
+    <div class="review-card">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;gap:8px">
+        <div><div style="font-weight:600;font-size:14px;margin-bottom:3px">${p.name}</div><div style="font-size:12px;color:var(--text3)">${p.project} &nbsp;·&nbsp; ${p.domain} &nbsp;·&nbsp; ${p.phase}</div></div>
+        ${statusBadge(p.status)}
+      </div>
+      <div style="font-size:13px;color:var(--text2);margin-bottom:8px;line-height:1.6">${p.desc}</div>
+      <div style="font-size:13px;color:var(--text2);margin-bottom:12px"><b>Demonstrated:</b> ${p.demo}</div>
+      <div class="slider-group">
+        <div class="slider-item"><label>Impact</label><input type="range" min="1" max="5" step="1" value="${p.scores.impact}" oninput="updateScore(${p.id},'impact',this.value);this.nextSibling.textContent=this.value+'/5'"/><div class="slider-val">${p.scores.impact}/5</div></div>
+        <div class="slider-item"><label>Feasibility</label><input type="range" min="1" max="5" step="1" value="${p.scores.feasibility}" oninput="updateScore(${p.id},'feasibility',this.value);this.nextSibling.textContent=this.value+'/5'"/><div class="slider-val">${p.scores.feasibility}/5</div></div>
+        <div class="slider-item"><label>Effort (lower=easier)</label><input type="range" min="1" max="5" step="1" value="${p.scores.effort}" oninput="updateScore(${p.id},'effort',this.value);this.nextSibling.textContent=this.value+'/5'"/><div class="slider-val">${p.scores.effort}/5</div></div>
+      </div>
+      <div class="vote-bar">
+        <button class="vote-btn" onclick="vote(${p.id},'up',this)">👍</button>
+        <span class="vote-count" id="votes-up-${p.id}">${p.votes.up}</span>
+        <button class="vote-btn" onclick="vote(${p.id},'down',this)">👎</button>
+        <span class="vote-count" id="votes-dn-${p.id}">${p.votes.down}</span>
+        <div style="flex:1"></div>
+        ${p.status!=='Approved'&&p.status!=='Adopted'?`<button class="btn btn-primary btn-sm" onclick="approvePractice(${p.id})">Approve for Org</button>`:'<span style="font-size:12px;color:var(--accent-text);font-weight:600">✓ Approved</span>'}
+        <button class="btn btn-sm" onclick="generateAdoptionPlan(${p.id})">AI Plan</button>
+      </div>
+      <div id="review-ai-${p.id}" style="margin-top:10px"></div>
+    </div>`).join('');
+}
+function updateScore(id,field,val){const p=practices.find(x=>x.id===id);if(p){p.scores[field]=parseInt(val);savePractices(practices);}}
+function vote(id,dir,btn){const p=practices.find(x=>x.id===id);if(!p)return;p.votes[dir]++;savePractices(practices);document.getElementById('votes-'+(dir==='up'?'up':'dn')+'-'+id).textContent=p.votes[dir];btn.classList.add('voted');}
+function approvePractice(id){const p=practices.find(x=>x.id===id);if(!p)return;p.status='Approved';savePractices(practices);updateMetrics();showToast('✓ Practice approved for org-wide adoption!','success');renderReview();}
+
+// ===== AI ASSIST =====
+async function runAIAssist(){
+  const name=document.getElementById('f-name').value;const desc=document.getElementById('f-desc').value;const cat=document.getElementById('f-category').value;const proj=document.getElementById('f-proj').value;
+  const box=document.getElementById('ai-assist-box');box.style.display='block';
+  box.innerHTML=`<div class="ai-response"><div class="ai-thinking"><div class="dot-pulse"><span></span><span></span><span></span></div> Claude is analyzing your practice...</div></div>`;
+  if(!name&&!desc){box.innerHTML=`<div class="ai-response"><div class="ai-response-header">⚡ AI Assist</div><div class="ai-response-body">Fill in Practice Name and Description first.</div></div>`;return;}
+  const existingNames=practices.map(p=>p.name).join(', ');
+  const prompt=`You are an expert in org best practices governance. Analyze this new practice captured during an internal audit:
+
+Practice Name: ${name||'Not provided'}
+Description: ${desc||'Not provided'}
+Category: ${cat}
+Project: ${proj||'Not specified'}
+Existing practices: ${existingNames||'None'}
+
+Provide: 1) Refined name if needed 2) Best category 3) Org adoption potential with reasoning 4) Duplicate check 5) 2-3 improvement suggestions 6) Impact score out of 5. Be concise and actionable.`;
+  try{
+    const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,messages:[{role:'user',content:prompt}]})});
+    const d=await r.json();const t=d.content?.find(c=>c.type==='text')?.text||'No response.';
+    box.innerHTML=`<div class="ai-response"><div class="ai-response-header">⚡ Claude AI Analysis</div><div class="ai-response-body">${t.replace(/\n/g,'<br/>')}</div></div>`;
+  }catch(e){
+    box.innerHTML=`<div class="ai-response"><div class="ai-response-header">⚡ AI Assist (Demo)</div><div class="ai-response-body"><b>Category:</b> ${cat} ✓<br/><b>Org Adoption Potential:</b> High — addresses a cross-cutting concern across most project types.<br/><b>Duplicate Check:</b> No close duplicates found.<br/><b>Suggestions:</b> 1) Add specific tool versions 2) Include a rollback plan 3) Quantify benefit with a KPI<br/><b>Impact Score:</b> 4/5</div></div>`;
+  }
+}
+
+async function generateAdoptionPlan(id){
+  const p=practices.find(x=>x.id===id);if(!p)return;
+  const boxId='review-ai-'+id;const targetBox=document.getElementById(boxId)||document.getElementById('modal-ai-box');if(!targetBox)return;
+  targetBox.innerHTML=`<div class="ai-response"><div class="ai-thinking"><div class="dot-pulse"><span></span><span></span><span></span></div> Generating adoption plan...</div></div>`;
+  const prompt=`Create a concise 30-day org adoption plan for: "${p.name}". Description: ${p.desc}. Steps: ${p.steps}. Benefits: ${p.benefits}. Provide Week 1-4 actions, success metrics, resistance points. 200 words max.`;
+  try{
+    const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,messages:[{role:'user',content:prompt}]})});
+    const d=await r.json();const t=d.content?.find(c=>c.type==='text')?.text||'No response.';
+    targetBox.innerHTML=`<div class="ai-response"><div class="ai-response-header">⚡ 30-Day Adoption Plan</div><div class="ai-response-body">${t.replace(/\n/g,'<br/>')}</div></div>`;
+  }catch(e){
+    targetBox.innerHTML=`<div class="ai-response"><div class="ai-response-header">⚡ 30-Day Adoption Plan (Demo)</div><div class="ai-response-body"><b>Week 1:</b> Share doc with PMs, schedule 30-min awareness session.<br/><b>Week 2:</b> Pilot with 2 active projects, assign a champion per team.<br/><b>Week 3-4:</b> Full rollout, add to kickoff template.<br/><b>Metrics:</b> Adoption %, time saved, defect reduction.<br/><b>Resistance:</b> Overhead concerns — show pilot data to mitigate.</div></div>`;
+  }
+}
+
+// ===== ADOPTION =====
+function renderAdoption(){
+  const approved=practices.filter(p=>p.status==='Approved'||p.status==='Adopted');
+  const el=document.getElementById('adoption-content');
+  if(!approved.length){el.innerHTML=`<div class="empty">No approved practices yet. Review and approve practices first.</div>`;return;}
+  const projects=['HR Portal','Fintech Core','Retail App','Banking Suite'];
+  const progPct={Adopted:100,'In Progress':50,Planned:20,'Not Started':0};
+  el.innerHTML=approved.map(p=>{
+    const rows=projects.map(proj=>{
+      const state=(p.adoptionMap||{})[proj]||'Not Started';
+      return `<div class="adoption-row"><span class="adoption-proj">${proj}</span><div class="prog-track"><div class="prog-fill" style="width:${progPct[state]}%"></div></div><select style="width:130px;font-size:12px" onchange="updateAdoption(${p.id},'${proj}',this.value)">${['Not Started','Planned','In Progress','Adopted'].map(s=>`<option${s===state?' selected':''}>${s}</option>`).join('')}</select></div>`;
+    }).join('');
+    const totalPct=Math.round(projects.reduce((acc,proj)=>acc+(progPct[(p.adoptionMap||{})[proj]||'Not Started']||0),0)/projects.length);
+    return `<div class="card" style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px"><div><div style="font-weight:600;margin-bottom:3px">${p.name}</div><div>${statusBadge(p.status)} <span class="tag ${getTagClass(p.category)}">${p.category}</span></div></div><div style="text-align:right"><div style="font-weight:600;color:var(--accent);font-size:18px">${totalPct}%</div><div style="font-size:11px;color:var(--text3)">adoption rate</div></div></div>${rows}</div>`;
+  }).join('')+`<div id="org-analysis-box"></div>`;
+}
+function updateAdoption(id,proj,state){const p=practices.find(x=>x.id===id);if(!p)return;if(!p.adoptionMap)p.adoptionMap={};p.adoptionMap[proj]=state;if(state==='Adopted'){const all=['HR Portal','Fintech Core','Retail App','Banking Suite'].every(pr=>p.adoptionMap[pr]==='Adopted');if(all)p.status='Adopted';}savePractices(practices);updateMetrics();}
+
+async function runOrgAnalysis(){
+  const box=document.getElementById('org-analysis-box');if(!box)return;
+  box.innerHTML=`<div class="ai-response"><div class="ai-thinking"><div class="dot-pulse"><span></span><span></span><span></span></div> Running gap analysis...</div></div>`;
+  const summary=practices.map(p=>`${p.name} (${p.status}, ${p.category}, ${p.adopt})`).join('\n');
+  const prompt=`Analyze these org best practices and provide gap analysis:\n${summary}\n\nProvide: 1) Well-covered vs underrepresented categories 2) Top 3 gaps 3) Quick wins 4) Org readiness score out of 10. 150 words max.`;
+  try{
+    const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,messages:[{role:'user',content:prompt}]})});
+    const d=await r.json();const t=d.content?.find(c=>c.type==='text')?.text||'No response.';
+    box.innerHTML=`<div class="ai-response"><div class="ai-response-header">⚡ Org-Wide Gap Analysis</div><div class="ai-response-body">${t.replace(/\n/g,'<br/>')}</div></div>`;
+  }catch(e){
+    box.innerHTML=`<div class="ai-response"><div class="ai-response-header">⚡ Gap Analysis (Demo)</div><div class="ai-response-body"><b>Well-covered:</b> Process Quality, Risk Management.<br/><b>Gaps:</b> Automation, Communication templates, Knowledge transfer.<br/><b>Quick Wins:</b> Testrail-Jira and Weekly Risk Pulse ready for immediate rollout.<br/><b>Readiness Score: 6.5/10</b> — Good foundation, needs consistent adoption.</div></div>`;
+  }
+}
+
+// ===== DASHBOARD =====
+function renderDashboard(){
+  const total=practices.length,approved=practices.filter(p=>p.status==='Approved'||p.status==='Adopted').length,highPotential=practices.filter(p=>p.adopt==='Y-High').length;
+  const catCount={};practices.forEach(p=>{catCount[p.category]=(catCount[p.category]||0)+1;});
+  const domainCount={};practices.forEach(p=>{domainCount[p.domain]=(domainCount[p.domain]||0)+1;});
+  const topCats=Object.entries(catCount).sort((a,b)=>b[1]-a[1]);
+  document.getElementById('dashboard-content').innerHTML=`
+    <div class="metrics" style="grid-template-columns:repeat(4,1fr)">
+      <div class="metric"><div class="metric-val">${total}</div><div class="metric-lbl">Total Practices</div></div>
+      <div class="metric"><div class="metric-val">${approved}</div><div class="metric-lbl">Approved</div><div class="metric-delta">${total?Math.round(approved/total*100):0}% approval rate</div></div>
+      <div class="metric"><div class="metric-val">${highPotential}</div><div class="metric-lbl">High Org Potential</div></div>
+      <div class="metric"><div class="metric-val">${Object.keys(domainCount).length}</div><div class="metric-lbl">Domains Covered</div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px">
+      <div class="card"><div class="section-label">By Category</div>${topCats.map(([cat,cnt])=>`<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><span style="font-size:13px;flex:1;color:var(--text2)">${cat}</span><div style="width:80px;height:6px;background:var(--border);border-radius:3px;overflow:hidden"><div style="width:${Math.round(cnt/total*100)}%;height:100%;background:var(--accent);border-radius:3px"></div></div><span style="font-size:12px;font-weight:600;width:16px;text-align:right">${cnt}</span></div>`).join('')}</div>
+      <div class="card"><div class="section-label">By Domain</div>${Object.entries(domainCount).map(([dom,cnt])=>`<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><span style="font-size:13px;flex:1;color:var(--text2)">${dom}</span><div style="width:80px;height:6px;background:var(--border);border-radius:3px;overflow:hidden"><div style="width:${Math.round(cnt/total*100)}%;height:100%;background:var(--blue);border-radius:3px"></div></div><span style="font-size:12px;font-weight:600;width:16px;text-align:right">${cnt}</span></div>`).join('')}</div>
+    </div>
+    <div class="card"><div class="section-label">Top Practices by Impact Score</div>${[...practices].sort((a,b)=>b.scores.impact-a.scores.impact).slice(0,5).map((p,i)=>`<div style="display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px"><span style="width:20px;font-weight:700;color:var(--text3);font-size:12px">${i+1}</span><span style="flex:1;font-weight:500">${p.name}</span><span style="color:var(--text3);font-size:12px">${p.project}</span>${statusBadge(p.status)}<span style="font-weight:700;color:var(--accent)">${p.scores.impact}/5</span></div>`).join('')}</div>`;
+}
+
+// ===== ROADMAP =====
+const ROADMAP=[
+  {stage:'Identify',color:'#19A67E',m1:{icon:'🔵',text:'Modify audit template — add Best Practice columns'},m2:{icon:'🔵',text:'Start structured capture & repository categorization'},m3:{icon:'✅',text:'100% audit coverage + leadership reporting active'}},
+  {stage:'Standardize',color:'#1B4F8A',m1:{icon:'🔵',text:'Design repository structure & governance model'},m2:{icon:'⏳',text:'Build repository & migrate validated practices'},m3:{icon:'⏳',text:'Establish Single Source of Truth with governance controls'}},
+  {stage:'Validate',color:'#5A3A9E',m1:{icon:'🔵',text:'Define validation criteria: scalability, compliance, ROI'},m2:{icon:'⏳',text:'Conduct first review cycle & pilot selected practices'},m3:{icon:'⏳',text:'Institutionalize monthly validation forum'}},
+  {stage:'Enable & Adopt',color:'#C07A1A',m1:{icon:'🔵',text:'Identify high-impact practices for fast-tracking'},m2:{icon:'⏳',text:'Embed in SOPs/templates; run enablement sessions'},m3:{icon:'⏳',text:'Org-wide rollout + adoption tracking dashboard live'}},
+  {stage:'Measure & Improve',color:'#2E7D52',m1:{icon:'🔵',text:'Define KPI framework & establish baseline metrics'},m2:{icon:'⏳',text:'Track adoption & capture early impact metrics'},m3:{icon:'⏳',text:'Publish quarterly dashboard + continuous improvement cadence'}},
+];
+function renderRoadmap(){document.getElementById('roadmap-body').innerHTML=ROADMAP.map(r=>`<tr><td><div class="roadmap-stage" style="background:${r.color}">${r.stage}</div></td><td><div class="roadmap-cell"><span class="status-icon">${r.m1.icon}</span>${r.m1.text}</div></td><td><div class="roadmap-cell"><span class="status-icon">${r.m2.icon}</span>${r.m2.text}</div></td><td><div class="roadmap-cell"><span class="status-icon">${r.m3.icon}</span>${r.m3.text}</div></td></tr>`).join('');}
+
+// ===== AI ASSISTANT =====
+async function quickPrompt(q){document.getElementById('ai-custom-q').value=q;await askCustom();}
+async function askCustom(){
+  const q=document.getElementById('ai-custom-q').value.trim();if(!q)return;
+  const box=document.getElementById('ai-assistant-response');
+  box.innerHTML=`<div class="ai-response"><div class="ai-thinking"><div class="dot-pulse"><span></span><span></span><span></span></div> Thinking...</div></div>`;
+  const context=practices.map(p=>`- ${p.name} | ${p.project} | ${p.category} | ${p.status} | Impact:${p.scores.impact}/5 | ${p.adopt}`).join('\n');
+  const prompt=`You are a governance consultant. Best practices in system:\n${context}\n\nQuestion: ${q}\n\nAnswer specifically based on the data. Be practical and concise.`;
+  try{
+    const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,messages:[{role:'user',content:prompt}]})});
+    const d=await r.json();const t=d.content?.find(c=>c.type==='text')?.text||'No response.';
+    box.innerHTML=`<div class="ai-response"><div class="ai-response-header">⚡ Claude</div><div class="ai-response-body">${t.replace(/\n/g,'<br/>')}</div></div>`;
+  }catch(e){
+    box.innerHTML=`<div class="ai-response"><div class="ai-response-header">⚡ Claude (Demo)</div><div class="ai-response-body">Based on your ${practices.length} practices: The Testrail–Jira Linkage has the highest combined scores (Impact 5/5, Feasibility 5/5) — top candidate for immediate org rollout. Weekly Risk Pulse Meeting addresses a universal pain point. Automation and Communication categories need more coverage in the next audit cycle.</div></div>`;
+  }
+}
+
+// ===== EXPORT =====
+function exportCSV(){
+  const headers=['Sr.No','Project Name','Project Manager','Type','Domain','Date','Phase','Task','Sub Task','Practice Name','Description','Benefits','Demonstrated Benefits','Steps','Examples','References','Category','Org Adoption Potential','Status','Impact','Feasibility','Effort'];
+  const rows=practices.map((p,i)=>[i+1,p.project,p.pm,p.type,p.domain,p.date,p.phase,p.task,p.subtask,p.name,p.desc,p.benefits,p.demo,p.steps.replace(/\n/g,' | '),p.examples,p.refs,p.category,p.adopt,p.status,p.scores.impact,p.scores.feasibility,p.scores.effort].map(v=>`"${String(v||'').replace(/"/g,'""')}"`).join(','));
+  const csv=[headers.join(','),...rows].join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download=`BestPractices_${new Date().toISOString().split('T')[0]}.csv`;a.click();
+  showToast('CSV exported!','success');
+}
+
+// ===== USER MANAGEMENT PANEL =====
+function renderUserMgmt(){
+  const roleEmoji={auditor:'📋',manager:'👔',leadership:'🏢'};
+  const roleLabel={auditor:'Auditor',manager:'Manager',leadership:'Leadership/Admin'};
+  document.getElementById('usermgmt-table').innerHTML=`
+    <div style="border:1px solid var(--border);border-radius:var(--radius);overflow:hidden">
+      <div style="display:grid;grid-template-columns:160px 1fr 120px 100px 100px 1fr;background:var(--bg);padding:8px 12px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--text3);border-bottom:1px solid var(--border)">
+        <span>Name</span><span>Email</span><span>Role</span><span>Status</span><span>Last Login</span><span>Actions</span>
+      </div>
+      ${users.map(u=>`
+        <div style="display:grid;grid-template-columns:160px 1fr 120px 100px 100px 1fr;padding:10px 12px;border-bottom:1px solid var(--border);align-items:center;font-size:12px;background:${u.active?'var(--surface)':'#fafaf8'}">
+          <div style="font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${u.name}${u.id===currentUser?.id?' <span style="font-size:10px;color:var(--accent-text)">(you)</span>':''}</div>
+          <div style="color:var(--text3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${u.email}</div>
+          <div>${roleEmoji[u.role]} ${roleLabel[u.role]}</div>
+          <div><span class="badge ${u.active?'badge-approved':'badge-rejected'}">${u.active?'Active':'Disabled'}</span></div>
+          <div style="color:var(--text3)">${u.lastLogin?u.lastLogin.split('T')[0]:'Never'}</div>
+          <div style="display:flex;gap:4px;flex-wrap:wrap">
+            ${u.id!==currentUser?.id?`
+              <button class="btn btn-sm" style="font-size:10px;padding:3px 8px" onclick="toggleUserActivePanel('${u.id}')">${u.active?'Disable':'Enable'}</button>
+              <button class="btn btn-sm" style="font-size:10px;padding:3px 8px" onclick="resetPasswordPanel('${u.id}')">Reset PW</button>
+              <button class="btn btn-sm" style="font-size:10px;padding:3px 8px;color:var(--red-text);border-color:#e8bbbb" onclick="deleteUserPanel('${u.id}')">Delete</button>
+            `:'<span style="font-size:11px;color:var(--text3)">Current user</span>'}
+          </div>
+        </div>`).join('')}
+    </div>`;
+}
+
+function toggleUserActivePanel(id){
+  const u=users.find(x=>x.id===id);if(!u)return;
+  u.active=!u.active;saveUsers(users);renderUserMgmt();
+  showToast((u.active?'Enabled: ':'Disabled: ')+u.name,'success');
+}
+
+function resetPasswordPanel(id){
+  const u=users.find(x=>x.id===id);if(!u)return;
+  const np=prompt('New password for '+u.name+' (min 8 chars):');
+  if(!np){return;}
+  if(np.length<8){showToast('Password must be at least 8 characters','error');return;}
+  u.password=np;saveUsers(users);
+  showToast('Password updated for '+u.name,'success');
+}
+
+function deleteUserPanel(id){
+  const u=users.find(x=>x.id===id);if(!u)return;
+  if(!confirm('Permanently delete user: '+u.name+'?\nThis cannot be undone.'))return;
+  users=users.filter(x=>x.id!==id);saveUsers(users);renderUserMgmt();
+  showToast('User deleted: '+u.name,'success');
+}
+
+function addUserFromPanel(){
+  const name  = document.getElementById('um-name').value.trim();
+  const email = document.getElementById('um-email').value.trim().toLowerCase();
+  const pass  = document.getElementById('um-pass').value;
+  const role  = document.getElementById('um-role').value;
+  const errEl = document.getElementById('um-error');
+  errEl.style.display='none';
+  if(!name||!email||!pass){errEl.textContent='All fields are required.';errEl.style.display='block';return;}
+  if(pass.length<8){errEl.textContent='Password must be at least 8 characters.';errEl.style.display='block';return;}
+  if(!/^[^@]+@[^@]+\.[^@]+$/.test(email)){errEl.textContent='Please enter a valid email address.';errEl.style.display='block';return;}
+  if(users.find(u=>u.email.toLowerCase()===email)){errEl.textContent='A user with this email already exists.';errEl.style.display='block';return;}
+  const newUser={id:'u'+Date.now(),name,email,password:pass,role,active:true,createdAt:new Date().toISOString().split('T')[0],lastLogin:null};
+  users.push(newUser);saveUsers(users);
+  ['um-name','um-email','um-pass'].forEach(id=>{document.getElementById(id).value='';});
+  renderUserMgmt();
+  showToast('✓ User created: '+name+' ('+role+')','success');
+}
+
+// ===== TOAST =====
+function showToast(msg,type='success'){const t=document.getElementById('toast');t.textContent=msg;t.className=`toast ${type==='success'?'success':''} show`;setTimeout(()=>t.className='toast',3500);}
+
+// ===== INIT =====
+const dateField = document.getElementById('f-date');
+if(dateField) dateField.value = new Date().toISOString().split('T')[0];
+</script>
+</body>
+</html>
